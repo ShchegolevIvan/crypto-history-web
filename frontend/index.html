@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Исторические шифры</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1> Исторические алгоритмы шифрования</h1>
+      <p class="muted"> Гронсфельд + Табличная шифровка с ключевым словом</p>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <label>
+          Алгоритм
+          <select id="algorithm">
+            <option value="gronsfeld">Шифр Гронсфельда</option>
+            <option value="keyword_table">Табличная с ключевым словом</option>
+          </select>
+        </label>
+
+        <label>
+          Режим
+          <select id="mode">
+            <option value="encrypt">Шифровать</option>
+            <option value="decrypt">Дешифровать</option>
+          </select>
+        </label>
+
+        <label class="grow">
+          Ключ
+          <input id="key" placeholder="Напр. 314159 или KEYWORD" />
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="run">Выполнить</button>
+        <button id="swap" class="secondary">Поменять местами</button>
+        <button id="clear" class="secondary">Очистить</button>
+
+        <div class="spacer"></div>
+
+        <select id="examples">
+          <option value="">Примеры (выбери)...</option>
+          <option value="ex1">Повторы (RU)</option>
+          <option value="ex2">Все разные (EN)</option>
+          <option value="ex3">Смешанный RU+EN</option>
+          <option value="ex4">Длинный текст</option>
+        </select>
+        <button id="copy" class="secondary">Копировать результат</button>
+        <button id="download" class="secondary">Скачать .txt</button>
+      </div>
+
+      <div class="grid2">
+        <label>
+          Входной текст
+          <textarea id="input" rows="10" placeholder="Введи текст..."></textarea>
+        </label>
+
+        <label>
+          Результат
+          <textarea id="output" rows="10" placeholder="Тут будет результат..." readonly></textarea>
+        </label>
+      </div>
+
+      <p id="hint" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Справка: как работают шифры</summary>
+        <div class="help">
+          <h3>Гронсфельд</h3>
+          <p>Полиалфавитный шифр: ключ — цифры. Каждая буква сдвигается по алфавиту на текущую цифру ключа (ключ повторяется циклически).</p>
+          <ul>
+            <li>Ключ: только цифры 0–9</li>
+            <li>Шифруются буквы RU/EN, остальные символы остаются как есть</li>
+          </ul>
+
+          <h3>Табличная с ключевым словом</h3>
+          <p>Текст пишется в таблицу по строкам. Столбцы читаются в порядке, который получается из сортировки букв ключевого слова.</p>
+          <ul>
+            <li>Ключ: слово без пробелов</li>
+            <li>Если в конце не хватает символов, добавляется паддинг символом <code>•</code> и при дешифровке убирается с конца</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <footer class="muted">
+      <small>Backend: FastAPI, Frontend: Vanilla JS</small>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
